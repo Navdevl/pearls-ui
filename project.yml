@@ -1,0 +1,41 @@
+name: PearlsUI
+options:
+  minimumXcodeGenVersion: 2.38.0
+configs:
+  Debug: debug
+  Release: release
+settings:
+  base:
+    SWIFT_VERSION: 5.10
+    MACOSX_DEPLOYMENT_TARGET: 14.0
+    PRODUCT_BUNDLE_IDENTIFIER: com.naveen.pearlsui
+    CODE_SIGN_STYLE: Automatic
+targets:
+  PearlsUI:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Features
+      - Core
+    settings:
+      base:
+        INFOPLIST_KEY_CFBundleDisplayName: Pearls UI
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: PearlsUI
+        CFBundleDisplayName: Pearls UI
+        LSUIElement: true
+    scheme:
+      testTargets:
+        - PearlsUITests
+  PearlsUITests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+    dependencies:
+      - target: PearlsUI
