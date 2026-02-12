@@ -16,6 +16,7 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
     private enum IDs {
         static let midday = "daily.checkin.midday"
         static let evening = "daily.checkin.evening"
+        static let testPrefix = "daily.checkin.test."
     }
 
     private let center = UNUserNotificationCenter.current()
@@ -45,11 +46,37 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
+    func sendImmediateTestNotification(title: String, body: String) {
+        center.getNotificationSettings { [weak self] settings in
+            guard let self else { return }
+
+            switch settings.authorizationStatus {
+            case .authorized, .provisional, .ephemeral:
+                self.enqueueImmediateTestNotification(title: title, body: body)
+            case .notDetermined:
+                self.center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+                    guard granted else { return }
+                    self.enqueueImmediateTestNotification(title: title, body: body)
+                }
+            case .denied:
+                return
+            @unknown default:
+                return
+            }
+        }
+    }
+
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
+        if notification.request.identifier.hasPrefix(IDs.testPrefix) {
+            // Keep test notifications low-friction while app UI is open.
+            completionHandler([.list, .sound])
+            return
+        }
+
         completionHandler([.banner, .sound, .list])
     }
 
@@ -108,5 +135,17 @@ final class NotificationScheduler: NSObject, UNUserNotificationCenterDelegate {
     private func sanitizedMessage(_ raw: String, defaultValue: String) -> String {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? defaultValue : trimmed
+    }
+
+    private func enqueueImmediateTestNotification(title: String, body: String) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
+        let id = "\(IDs.testPrefix)\(UUID().uuidString)"
+        let request = UNNotificationRequest(identifier: id, content: content, trigger: trigger)
+        center.add(request)
     }
 }

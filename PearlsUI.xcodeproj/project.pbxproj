@@ -8,8 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		1F771B23B0BBF217191B6E1C /* LocalNoteRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE9CCE3040D10405FF3C659D /* LocalNoteRepositoryTests.swift */; };
+		40DCBFF45C1D36AB0008747B /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 4AC2EB80044181B1718FE00C /* AppIcon.icns */; };
+		42918FB0FF51C426344F483E /* NotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFD155E3E0626CC89883DF7F /* NotificationScheduler.swift */; };
 		44DFE223149830574D873DB8 /* MarkdownDailyNoteParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9166CB20E3AB13E3D8F5F69 /* MarkdownDailyNoteParserTests.swift */; };
 		54983C3BBCECA29CAED7F024 /* NoteRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D04997C949DBCB74FA810196 /* NoteRepository.swift */; };
+		74FAD624B19DBE31280C6C66 /* DailyJournalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB98027840C02D183E316A9 /* DailyJournalApp.swift */; };
 		8DE4685D36BD6C208BA08F02 /* FileWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C8813783655F7A0A1F45419 /* FileWatcher.swift */; };
 		A70168362B012849390E776C /* DailyJournalViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53B6D4ADDDF4921F9F5D6FF /* DailyJournalViewModel.swift */; };
 		A9F6376C5A2B123DF86466F8 /* SettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED2F76A4CFD26E91FFD547EF /* SettingsSheetView.swift */; };
@@ -17,7 +20,6 @@
 		C8E182F98547731F0DB3E5D3 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6364315B155AD024CB50835B /* Models.swift */; };
 		DD543539EF2C502805F6DAB8 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CD19CF6D12D3C3C8A5A3529 /* AppSettings.swift */; };
 		EF23B76A4E4DACA0ABBFAA47 /* DailyJournalPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2380EDF27992BF69BE14A847 /* DailyJournalPopoverView.swift */; };
-		F2D3E0E9DDC019DE7907CD00 /* GlomopayJournalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B446AEDF6BC37B05E82376CE /* GlomopayJournalApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,16 +33,18 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0BB98027840C02D183E316A9 /* DailyJournalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyJournalApp.swift; sourceTree = "<group>"; };
 		183167C5E412C89B6B90B29B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2380EDF27992BF69BE14A847 /* DailyJournalPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyJournalPopoverView.swift; sourceTree = "<group>"; };
 		3C8813783655F7A0A1F45419 /* FileWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileWatcher.swift; sourceTree = "<group>"; };
+		4AC2EB80044181B1718FE00C /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		6364315B155AD024CB50835B /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		69E1AD0A1473346C817928F7 /* PearlsUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PearlsUI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6CD19CF6D12D3C3C8A5A3529 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		A46C6A4E1007E2EB54055C38 /* PearlsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PearlsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE9CCE3040D10405FF3C659D /* LocalNoteRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNoteRepositoryTests.swift; sourceTree = "<group>"; };
-		B446AEDF6BC37B05E82376CE /* GlomopayJournalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlomopayJournalApp.swift; sourceTree = "<group>"; };
 		D04997C949DBCB74FA810196 /* NoteRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRepository.swift; sourceTree = "<group>"; };
+		DFD155E3E0626CC89883DF7F /* NotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationScheduler.swift; sourceTree = "<group>"; };
 		E2B83819F576EE4D6E5400D2 /* MarkdownDailyNoteParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownDailyNoteParser.swift; sourceTree = "<group>"; };
 		ED2F76A4CFD26E91FFD547EF /* SettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheetView.swift; sourceTree = "<group>"; };
 		F53B6D4ADDDF4921F9F5D6FF /* DailyJournalViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyJournalViewModel.swift; sourceTree = "<group>"; };
@@ -76,6 +80,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		6608C0087D5CA82107105CB6 /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				DFD155E3E0626CC89883DF7F /* NotificationScheduler.swift */,
+			);
+			path = Notifications;
+			sourceTree = "<group>";
+		};
 		6F38D86AC65617855A4E0394 /* Notes */ = {
 			isa = PBXGroup;
 			children = (
@@ -97,10 +109,19 @@
 			path = DailyJournal;
 			sourceTree = "<group>";
 		};
+		9143127AE9EC9869EE224B1A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4AC2EB80044181B1718FE00C /* AppIcon.icns */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		B41994A3908A06E92AB30464 /* Core */ = {
 			isa = PBXGroup;
 			children = (
 				6F38D86AC65617855A4E0394 /* Notes */,
+				6608C0087D5CA82107105CB6 /* Notifications */,
 				18CE8A3F4F04AAF187583EC2 /* Settings */,
 			);
 			path = Core;
@@ -125,8 +146,9 @@
 		E60CFBB44869C3583A68DE60 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				B446AEDF6BC37B05E82376CE /* GlomopayJournalApp.swift */,
+				0BB98027840C02D183E316A9 /* DailyJournalApp.swift */,
 				183167C5E412C89B6B90B29B /* Info.plist */,
+				9143127AE9EC9869EE224B1A /* Resources */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -166,6 +188,7 @@
 			buildConfigurationList = 4786C4B50E55F27F122E4D6F /* Build configuration list for PBXNativeTarget "PearlsUI" */;
 			buildPhases = (
 				AF17B85BFA4288D3DE6E2D76 /* Sources */,
+				07AF879F509B6157983CD413 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -215,6 +238,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		07AF879F509B6157983CD413 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				40DCBFF45C1D36AB0008747B /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		5A368F982663C73C1041C6FA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -230,13 +264,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				DD543539EF2C502805F6DAB8 /* AppSettings.swift in Sources */,
+				74FAD624B19DBE31280C6C66 /* DailyJournalApp.swift in Sources */,
 				EF23B76A4E4DACA0ABBFAA47 /* DailyJournalPopoverView.swift in Sources */,
 				A70168362B012849390E776C /* DailyJournalViewModel.swift in Sources */,
 				8DE4685D36BD6C208BA08F02 /* FileWatcher.swift in Sources */,
-				F2D3E0E9DDC019DE7907CD00 /* GlomopayJournalApp.swift in Sources */,
 				C036AEDA06BC773C90D78D93 /* MarkdownDailyNoteParser.swift in Sources */,
 				C8E182F98547731F0DB3E5D3 /* Models.swift in Sources */,
 				54983C3BBCECA29CAED7F024 /* NoteRepository.swift in Sources */,
+				42918FB0FF51C426344F483E /* NotificationScheduler.swift in Sources */,
 				A9F6376C5A2B123DF86466F8 /* SettingsSheetView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

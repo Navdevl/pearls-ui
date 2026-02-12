@@ -197,6 +197,28 @@ final class DailyJournalViewModel: ObservableObject {
         settingsDraftEveningMessage = AppSettings.defaultEveningReminderMessage
     }
 
+    func sendMiddayTestNotification() {
+        let body = Self.sanitizedMessage(
+            settingsDraftMiddayMessage,
+            defaultValue: AppSettings.defaultMiddayReminderMessage
+        )
+        notificationScheduler.sendImmediateTestNotification(
+            title: "Midday check-in (test)",
+            body: body
+        )
+    }
+
+    func sendEveningTestNotification() {
+        let body = Self.sanitizedMessage(
+            settingsDraftEveningMessage,
+            defaultValue: AppSettings.defaultEveningReminderMessage
+        )
+        notificationScheduler.sendImmediateTestNotification(
+            title: "Wrap-up check-in (test)",
+            body: body
+        )
+    }
+
     private func persistCurrentNote() {
         note.date = selectedDate
 
@@ -273,5 +295,10 @@ final class DailyJournalViewModel: ObservableObject {
     private static func hourMinute(from date: Date) -> (hour: Int, minute: Int) {
         let components = Calendar.current.dateComponents([.hour, .minute], from: date)
         return (components.hour ?? 0, components.minute ?? 0)
+    }
+
+    private static func sanitizedMessage(_ raw: String, defaultValue: String) -> String {
+        let cleaned = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        return cleaned.isEmpty ? defaultValue : cleaned
     }
 }

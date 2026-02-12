@@ -11,12 +11,11 @@ struct SettingsSheetView: View {
     let onReset: () -> Void
     let onSave: () -> Void
     let onCancel: () -> Void
+    let onTestMidday: () -> Void
+    let onTestEvening: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Settings")
-                .font(.headline)
-
             Text("Vault folder path")
                 .font(.subheadline)
 
@@ -64,6 +63,11 @@ struct SettingsSheetView: View {
                     .foregroundStyle(.secondary)
                 TextField("Midday message", text: $middayMessage)
                     .textFieldStyle(.roundedBorder)
+                HStack {
+                    Spacer()
+                    Button("Test Midday Notification", action: onTestMidday)
+                        .buttonStyle(.bordered)
+                }
             }
 
             VStack(alignment: .leading, spacing: 8) {
@@ -72,6 +76,11 @@ struct SettingsSheetView: View {
                     .foregroundStyle(.secondary)
                 TextField("Evening message", text: $eveningMessage)
                     .textFieldStyle(.roundedBorder)
+                HStack {
+                    Spacer()
+                    Button("Test Evening Notification", action: onTestEvening)
+                        .buttonStyle(.bordered)
+                }
             }
 
             HStack {
@@ -79,7 +88,6 @@ struct SettingsSheetView: View {
                 Spacer()
                 Button("Cancel", action: onCancel)
                 Button("Save", action: onSave)
-                    .keyboardShortcut(.defaultAction)
             }
         }
     }

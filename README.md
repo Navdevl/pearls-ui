@@ -22,6 +22,14 @@ A native macOS menu bar app for managing Obsidian daily journal notes.
 
 ## Prerequisites
 
+Quick setup script:
+
+```bash
+./scripts/install-prerequisites.sh
+```
+
+Manual notes:
+
 Option A (recommended): Full Xcode
 - Install Xcode from the Mac App Store
 - `xcode-select -s /Applications/Xcode.app/Contents/Developer`
@@ -37,47 +45,31 @@ For project generation:
 From repo root:
 
 ```bash
-mkdir -p build dist
-SDK=$(xcrun --sdk macosx --show-sdk-path)
+./scripts/build-and-run.sh
+```
 
-/opt/homebrew/opt/swift/bin/swiftc \
-  -sdk "$SDK" \
-  -target arm64-apple-macosx14.0 \
-  -framework SwiftUI \
-  -framework AppKit \
-  -framework Combine \
-  -framework Foundation \
-  -framework UserNotifications \
-  App/*.swift Features/DailyJournal/*.swift Core/Notes/*.swift Core/Settings/*.swift Core/Notifications/*.swift \
-  -o build/PearlsUI
+Build without launching:
 
-APP_DIR="dist/PearlsUI.app"
-rm -rf "$APP_DIR"
-mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
-cp build/PearlsUI "$APP_DIR/Contents/MacOS/PearlsUI"
+```bash
+./scripts/build-and-run.sh --no-open
+```
 
-cat > "$APP_DIR/Contents/Info.plist" <<'PLIST'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleExecutable</key><string>PearlsUI</string>
-  <key>CFBundleIdentifier</key><string>com.naveen.pearlsui</string>
-  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>CFBundleName</key><string>PearlsUI</string>
-  <key>CFBundleDisplayName</key><string>Pearls UI</string>
-  <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.0</string>
-  <key>CFBundleVersion</key><string>1</string>
-  <key>LSMinimumSystemVersion</key><string>14.0</string>
-  <key>LSUIElement</key><true/>
-</dict>
-</plist>
-PLIST
+Regenerate custom app icon (optional):
 
-codesign --force --deep --sign - "$APP_DIR"
-open "$APP_DIR"
+```bash
+./scripts/generate-app-icon.sh
+```
+
+Add app to Login Items:
+
+```bash
+./scripts/add-login-item.sh
+```
+
+Remove from Login Items:
+
+```bash
+./scripts/add-login-item.sh --remove
 ```
 
 ## Build and Run (Xcode)
@@ -93,4 +85,6 @@ Then run the `PearlsUI` scheme.
 
 - Notifications require macOS permission for the app.
 - Settings include vault path, reminder times, and reminder messages.
-- Login item setup can be done via System Settings or AppleScript.
+- Settings also include `Test` buttons for midday/evening notifications.
+- You can build and run locally without an Apple Developer account.
+- Apple Developer account is required for signed/notarized distribution releases.

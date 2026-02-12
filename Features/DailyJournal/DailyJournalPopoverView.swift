@@ -7,45 +7,49 @@ struct DailyJournalPopoverView: View {
         VStack(alignment: .leading, spacing: 10) {
             header
 
-            if let errorMessage = viewModel.errorMessage {
-                Text(errorMessage)
-                    .font(.caption)
-                    .foregroundStyle(.red)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 8)
-                    .background(Color.red.opacity(0.08))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
-            }
+            if viewModel.isSettingsPresented {
+                settingsContent
+            } else {
+                if let errorMessage = viewModel.errorMessage {
+                    Text(errorMessage)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 8)
+                        .background(Color.red.opacity(0.08))
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                }
 
-            VStack(alignment: .leading, spacing: 16) {
-                plannedSection
-                adhocSection
-                verdictSection
-            }
+                VStack(alignment: .leading, spacing: 16) {
+                    plannedSection
+                    adhocSection
+                    verdictSection
+                }
 
-            footer
+                footer
+            }
         }
         .padding(12)
-        .frame(width: 360)
+        .frame(width: viewModel.isSettingsPresented ? 440 : 360)
         .help(viewModel.menuBarTooltip)
-        .sheet(isPresented: $viewModel.isSettingsPresented) {
-            SettingsSheetView(
-                vaultPath: $viewModel.settingsDraftVaultPath,
-                middayTime: $viewModel.settingsDraftMiddayTime,
-                eveningTime: $viewModel.settingsDraftEveningTime,
-                middayMessage: $viewModel.settingsDraftMiddayMessage,
-                eveningMessage: $viewModel.settingsDraftEveningMessage,
-                onBrowse: openFolderPicker,
-                onReset: viewModel.resetSettingsDefaults,
-                onSave: viewModel.applySettings,
-                onCancel: { viewModel.isSettingsPresented = false }
-            )
-            .frame(width: 620, height: 360)
-            .padding(16)
-        }
     }
 
     private var header: some View {
+        if viewModel.isSettingsPresented {
+            return AnyView(
+                HStack {
+                    Text("Settings")
+                        .font(.headline)
+                    Spacer()
+                    Button("Close") {
+                        viewModel.isSettingsPresented = false
+                    }
+                    .buttonStyle(.bordered)
+                }
+            )
+        }
+
+        return AnyView(
         HStack(spacing: 10) {
             Button {
                 viewModel.shiftDate(days: -1)
@@ -88,6 +92,23 @@ struct DailyJournalPopoverView: View {
             }
             .buttonStyle(.borderless)
         }
+        )
+    }
+
+    private var settingsContent: some View {
+        SettingsSheetView(
+            vaultPath: $viewModel.settingsDraftVaultPath,
+            middayTime: $viewModel.settingsDraftMiddayTime,
+            eveningTime: $viewModel.settingsDraftEveningTime,
+            middayMessage: $viewModel.settingsDraftMiddayMessage,
+            eveningMessage: $viewModel.settingsDraftEveningMessage,
+            onBrowse: openFolderPicker,
+            onReset: viewModel.resetSettingsDefaults,
+            onSave: viewModel.applySettings,
+            onCancel: { viewModel.isSettingsPresented = false },
+            onTestMidday: viewModel.sendMiddayTestNotification,
+            onTestEvening: viewModel.sendEveningTestNotification
+        )
     }
 
     private var plannedSection: some View {

@@ -28,6 +28,7 @@ targets:
       properties:
         CFBundleName: PearlsUI
         CFBundleDisplayName: Pearls UI
+        CFBundleIconFile: AppIcon.icns
         LSUIElement: true
     scheme:
       testTargets:
